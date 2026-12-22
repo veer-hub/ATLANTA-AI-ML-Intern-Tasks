@@ -10,7 +10,8 @@ runs/
 *.pt.bak
 reports/outputs/*.mp4
 web/server/node_modules/
-web/server/data/
+web/server/data/*
+!web/server/data/seed_sightings.json
 web/client/node_modules/
 web/client/dist/
 web/client/*.tsbuildinfo

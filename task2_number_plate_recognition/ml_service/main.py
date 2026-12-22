@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -18,6 +19,13 @@ import numpy as np
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+
+IS_VERCEL = bool(os.environ.get("VERCEL"))
+if IS_VERCEL:
+    os.environ.setdefault("HOME", "/tmp")
+    os.environ.setdefault("XDG_CACHE_HOME", "/tmp/.cache")
+    os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib")
+    Path("/tmp/.cache").mkdir(parents=True, exist_ok=True)
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
@@ -140,7 +148,7 @@ def _transcode_h264(raw_mp4: Path, final_mp4: Path) -> None:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    REGISTRY.load_all(prefer_onnx=False, include_pretrained=True)
+    REGISTRY.load_all(prefer_onnx=IS_VERCEL, include_pretrained=True)
     yield
 
 
@@ -162,23 +170,23 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-for mount_path, cfg_key in (
-    ("/ml/figures", "figures_dir"),
-    ("/ml/outputs", "outputs_dir"),
-):
-    d = resolve_path(CFG["paths"][cfg_key])
-    d.mkdir(parents=True, exist_ok=True)
-    app.mount(mount_path, StaticFiles(directory=str(d)), name=cfg_key)
+figures_dir = resolve_path(CFG["paths"]["figures_dir"])
+if figures_dir.exists():
+    app.mount("/ml/figures", StaticFiles(directory=str(figures_dir)), name="figures_dir")
+
+outputs_dir = Path("/tmp/anpr_outputs") if IS_VERCEL else resolve_path(CFG["paths"]["outputs_dir"])
+outputs_dir.mkdir(parents=True, exist_ok=True)
+app.mount("/ml/outputs", StaticFiles(directory=str(outputs_dir)), name="outputs_dir")
 
 samples_dir = resolve_path(CFG["dataset"]["samples_dir"])
-samples_dir.mkdir(parents=True, exist_ok=True)
-app.mount("/ml/samples", StaticFiles(directory=str(samples_dir)), name="samples")
+if samples_dir.exists():
+    app.mount("/ml/samples", StaticFiles(directory=str(samples_dir)), name="samples")
 
 
 @app.get("/ml/health", response_model=HealthResponse)
 def health() -> HealthResponse:
     if not REGISTRY.detectors:
-        REGISTRY.load_all(prefer_onnx=False, include_pretrained=True)
+        REGISTRY.load_all(prefer_onnx=IS_VERCEL, include_pretrained=True)
     cuda_ok = False
     cuda_name: str | None = None
     try:
@@ -238,7 +246,7 @@ async def detect_image(
         raise HTTPException(status_code=400, detail="Could not decode image (use JPG/PNG).")
 
     if not REGISTRY.detectors:
-        REGISTRY.load_all(prefer_onnx=False, include_pretrained=True)
+        REGISTRY.load_all(prefer_onnx=IS_VERCEL, include_pretrained=True)
 
     try:
         res = REGISTRY.predict_image(
@@ -283,10 +291,9 @@ async def process_video(
         raise HTTPException(status_code=400, detail="Empty video upload.")
 
     if not REGISTRY.detectors:
-        REGISTRY.load_all(prefer_onnx=False, include_pretrained=True)
+        REGISTRY.load_all(prefer_onnx=IS_VERCEL, include_pretrained=True)
 
     suffix = Path(video.filename or "clip.mp4").suffix or ".mp4"
-    outputs_dir = resolve_path(CFG["paths"]["outputs_dir"])
     outputs_dir.mkdir(parents=True, exist_ok=True)
     job_id = uuid.uuid4().hex[:10]
     raw_out = outputs_dir / f"anpr_{job_id}.raw.mp4"
@@ -353,7 +360,7 @@ async def process_video(
 async def ws_stream(websocket: WebSocket) -> None:
     await websocket.accept()
     if not REGISTRY.detectors:
-        REGISTRY.load_all(prefer_onnx=False, include_pretrained=True)
+        REGISTRY.load_all(prefer_onnx=IS_VERCEL, include_pretrained=True)
 
     config = {
         "tier": "custom_yolo_crnn",

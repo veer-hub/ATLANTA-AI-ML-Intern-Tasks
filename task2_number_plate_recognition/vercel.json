@@ -26,7 +26,7 @@
       "functions": {
         "ml_service/main.py": {
           "includeFiles": "{configs/**,checkpoints/*.onnx,checkpoints/classical_char_clf.joblib,reports/metrics.json,reports/figures/**,data/samples/**}",
-          "excludeFiles": "{data/raw/**,data/processed/**,data/manifests/**,runs/**,tests/**,web/**,scripts/**,checkpoints/*.pt,.venv/**}"
+          "excludeFiles": "{data/raw/**,data/processed/**,data/manifests/**,runs/**,docs/**,tests/**,web/**,scripts/**,checkpoints/*.pt,.venv/**}"
         }
       }
     }
