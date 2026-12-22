@@ -4,8 +4,9 @@ End-to-end **Automatic Number Plate Recognition (ANPR / ALPR)** system built for
 
 Optimized for **Indian HSRP** (single-line & two-line) and **Bharat (BH) Series** plates across all 36 official State/UT codes — with safe international alphanumeric fallback — supporting still images, batch folders, video streams with temporal voting, live webcam WebSockets, a FastAPI microservice, an Express + MongoDB gateway, and a React + Vite + TypeScript operator console.
 
-## Demo Walkthrough Video
+## Live Deployment & Walkthrough Video
 
+- **Live Web App (Vercel Services):** https://numberplaterecognitiontask2.vercel.app *(3-tier ONNX serving, 6 bundled samples, 35 pre-seeded sightings, MongoDB Atlas auto-seed ready via `MONGODB_URI`)*
 - **Full Narrated Walkthrough (`04:37`, `1280×720`, `en-US-ChristopherNeural`):** [`docs/Task2_ANPR_Walkthrough.mp4`](./docs/Task2_ANPR_Walkthrough.mp4)
 - **Narration Script:** [`docs/walkthrough_script.md`](./docs/walkthrough_script.md)
 
