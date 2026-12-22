@@ -37,10 +37,54 @@ async function seedIfEmpty() {
 
   try {
     if (storageMode === "mongodb") {
+      // Clean up any exact duplicates created by concurrent serverless cold starts
+      const groups = await Sighting.aggregate([
+        {
+          $group: {
+            _id: {
+              plateText: "$plateText",
+              createdAt: "$createdAt",
+              sourceName: "$sourceName",
+              tier: "$tier",
+            },
+            keep: { $first: "$_id" },
+            ids: { $push: "$_id" },
+            count: { $sum: 1 },
+          },
+        },
+        { $match: { count: { $gt: 1 } } },
+      ]);
+      const dupIds = [];
+      for (const g of groups) {
+        for (const id of g.ids) {
+          if (String(id) !== String(g.keep)) dupIds.push(id);
+        }
+      }
+      if (dupIds.length > 0) {
+        await Sighting.deleteMany({ _id: { $in: dupIds } });
+        console.log(`[db] Deduplicated ${dupIds.length} duplicate seeded sightings.`);
+      }
+
       const count = await Sighting.countDocuments();
       if (count === 0) {
-        await Sighting.insertMany(docs, { ordered: false });
-        console.log(`[db] Auto-seeded ${docs.length} till-date sightings into MongoDB.`);
+        // Deterministic ObjectIds guarantee idempotency across concurrent cold starts
+        const ops = docs.map((d, i) => {
+          const detId = new mongoose.Types.ObjectId(String(i + 1).padStart(24, "6"));
+          const doc = {
+            ...d,
+            createdAt: d.createdAt ? new Date(d.createdAt) : new Date(),
+            updatedAt: d.updatedAt ? new Date(d.updatedAt) : new Date(),
+          };
+          return {
+            updateOne: {
+              filter: { _id: detId },
+              update: { $setOnInsert: doc },
+              upsert: true,
+            },
+          };
+        });
+        await Sighting.bulkWrite(ops, { ordered: false });
+        console.log(`[db] Auto-seeded ${docs.length} till-date sightings into MongoDB (idempotent).`);
       }
       seeded = true;
       return;
