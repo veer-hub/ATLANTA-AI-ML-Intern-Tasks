@@ -1,0 +1,18 @@
+# Full local development, GPU training, ONNX export, evaluation, CLI, and testing dependencies
+# On CUDA GPU hosts install torch/torchvision first:
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+-r requirements.txt
+torch>=2.4
+torchvision>=0.19
+ultralytics>=8.3
+onnx>=1.16
+albumentations>=1.4
+huggingface_hub>=0.25
+pyarrow>=17.0
+pandas>=2.2
+matplotlib>=3.9
+seaborn>=0.13
+tqdm>=4.66
+pytest>=8.0
+httpx>=0.27
+ruff>=0.6

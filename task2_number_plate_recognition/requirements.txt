@@ -1,0 +1,15 @@
+# Lean CPU / ONNX serving dependencies (FastAPI microservice & Vercel deployment)
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+websockets>=13.0
+pydantic>=2.8
+pyyaml>=6.0
+numpy>=1.26
+pillow>=10.4
+opencv-python-headless>=4.10
+onnxruntime>=1.18
+fast-plate-ocr>=1.0
+open-image-models>=0.4
+scikit-learn>=1.5
+joblib>=1.4

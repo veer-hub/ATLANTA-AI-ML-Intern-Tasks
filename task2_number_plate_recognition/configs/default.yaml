@@ -1,0 +1,67 @@
+project:
+  name: "ATLANTA Task 2 — ANPR System"
+  seed: 42
+
+dataset:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  detection_dir: data/processed/detection
+  ocr_crops_dir: data/processed/ocr/crops
+  synthetic_crops_dir: data/processed/ocr/synthetic
+  manifest_dir: data/manifests
+  samples_dir: data/samples
+  keremberke_repo: keremberke/license-plate-object-detection
+  zenitsu_repo: zenitsu09/indian-number-plate
+  datacluster_repo: Dataclusterlabspvtltd/indian-number-plates-dataset
+  synthetic_count: 4000
+
+detection:
+  imgsz: 640
+  epochs: 20
+  batch_size: 16
+  patience: 6
+  conf_thresh: 0.25
+  iou_thresh: 0.45
+  pad_ratio: 0.06
+  pretrained_model: yolo-v9-t-640-license-plate-end2end
+
+rectification:
+  enable_rectify: true
+  enable_lighting: true
+  handle_two_line: true
+  two_line_aspect_thresh: 1.9
+  dark_luma_thresh: 85.0
+  glare_luma_thresh: 185.0
+  glare_sat_frac: 0.20
+  min_skew_deg: 5.5
+  max_skew_deg: 32.0
+
+ocr:
+  img_height: 48
+  img_width: 160
+  alphabet: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  hidden_size: 128
+  epochs: 40
+  batch_size: 64
+  lr: 0.001
+  weight_decay: 0.0001
+  patience: 10
+  pretrained_model: cct-xs-v2-global-model
+
+tracker:
+  iou_thresh: 0.30
+  max_missed: 12
+  min_votes: 3
+
+paths:
+  checkpoints_dir: checkpoints
+  yolo_pt: checkpoints/yolo11n_plate.pt
+  yolo_onnx: checkpoints/yolo11n_plate.onnx
+  crnn_pt: checkpoints/crnn_ctc_ocr.pt
+  crnn_onnx: checkpoints/crnn_ctc_ocr.onnx
+  classical_char_clf: checkpoints/classical_char_clf.joblib
+  reports_dir: reports
+  figures_dir: reports/figures
+  outputs_dir: reports/outputs
+  metrics_file: reports/metrics.json
+  history_file: reports/training_history.json

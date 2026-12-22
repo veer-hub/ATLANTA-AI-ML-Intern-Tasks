@@ -1,0 +1,887 @@
+{
+  "generated_at": "2026-12-23 01:39:52",
+  "detection": {
+    "classical_cv": {
+      "map50": 0.2656,
+      "map50_95": 0.1054,
+      "precision": 0.2271,
+      "recall": 0.5336,
+      "f1": 0.3186,
+      "mean_iou": 0.6755,
+      "latency_ms": 3.9,
+      "pr_curve": {
+        "recall": [
+          0.0,
+          0.0179,
+          0.0404,
+          0.0583,
+          0.0762,
+          0.0807,
+          0.1121,
+          0.1256,
+          0.148,
+          0.157,
+          0.1839,
+          0.2108,
+          0.2377,
+          0.2556,
+          0.278,
+          0.3004,
+          0.3139,
+          0.3408,
+          0.3498,
+          0.3543,
+          0.3587,
+          0.3722,
+          0.3857,
+          0.3901,
+          0.3946,
+          0.3946,
+          0.4036,
+          0.4036,
+          0.4036,
+          0.4036,
+          0.417,
+          0.426,
+          0.426,
+          0.4305,
+          0.4439,
+          0.4439,
+          0.4484,
+          0.4529,
+          0.4664,
+          0.4709,
+          0.4753,
+          0.4843,
+          0.4888,
+          0.4888,
+          0.4888,
+          0.4933,
+          0.4933,
+          0.4933,
+          0.4933,
+          0.4978,
+          0.4978,
+          0.5022,
+          0.5022,
+          0.5022,
+          0.5022,
+          0.5022,
+          0.5022,
+          0.5067,
+          0.5067,
+          0.5202,
+          0.5202,
+          0.5247,
+          0.5291,
+          0.5291,
+          0.5291,
+          0.5291
+        ],
+        "precision": [
+          0.0,
+          0.4444,
+          0.5294,
+          0.52,
+          0.5152,
+          0.439,
+          0.5102,
+          0.4912,
+          0.5077,
+          0.4795,
+          0.5062,
+          0.5281,
+          0.5464,
+          0.5429,
+          0.5487,
+          0.5537,
+          0.5426,
+          0.5547,
+          0.5379,
+          0.5163,
+          0.4969,
+          0.4911,
+          0.4859,
+          0.4703,
+          0.456,
+          0.4378,
+          0.4306,
+          0.4147,
+          0.4,
+          0.3863,
+          0.3859,
+          0.3815,
+          0.3696,
+          0.3623,
+          0.3626,
+          0.3523,
+          0.346,
+          0.3401,
+          0.341,
+          0.3355,
+          0.3302,
+          0.3283,
+          0.3234,
+          0.3159,
+          0.3088,
+          0.3047,
+          0.2981,
+          0.2918,
+          0.2857,
+          0.2824,
+          0.2768,
+          0.2738,
+          0.2686,
+          0.2635,
+          0.2587,
+          0.254,
+          0.2494,
+          0.2473,
+          0.243,
+          0.2452,
+          0.2412,
+          0.2393,
+          0.2374,
+          0.2337,
+          0.23,
+          0.2265
+        ]
+      },
+      "n_images": 220,
+      "n_gt_boxes": 223
+    },
+    "custom_yolo_crnn": {
+      "map50": 0.9813,
+      "map50_95": 0.7111,
+      "precision": 0.969,
+      "recall": 0.9821,
+      "f1": 0.9755,
+      "mean_iou": 0.8391,
+      "latency_ms": 13.5,
+      "pr_curve": {
+        "recall": [
+          0.0045,
+          0.0179,
+          0.0314,
+          0.0448,
+          0.0583,
+          0.0717,
+          0.0852,
+          0.0987,
+          0.1121,
+          0.1256,
+          0.139,
+          0.1525,
+          0.1659,
+          0.1794,
+          0.1928,
+          0.2063,
+          0.2197,
+          0.2332,
+          0.2466,
+          0.2601,
+          0.2735,
+          0.287,
+          0.3004,
+          0.3139,
+          0.3274,
+          0.3408,
+          0.3543,
+          0.3677,
+          0.3812,
+          0.3946,
+          0.4081,
+          0.4215,
+          0.435,
+          0.4484,
+          0.4619,
+          0.4753,
+          0.4888,
+          0.5022,
+          0.5157,
+          0.5291,
+          0.5426,
+          0.5561,
+          0.5695,
+          0.583,
+          0.5964,
+          0.6099,
+          0.6233,
+          0.6368,
+          0.6502,
+          0.6637,
+          0.6771,
+          0.6906,
+          0.704,
+          0.7175,
+          0.7309,
+          0.7444,
+          0.7578,
+          0.7713,
+          0.7848,
+          0.7982,
+          0.8117,
+          0.8251,
+          0.8386,
+          0.852,
+          0.8655,
+          0.8789,
+          0.8879,
+          0.9013,
+          0.9148,
+          0.9283,
+          0.9417,
+          0.9507,
+          0.9596,
+          0.9731,
+          0.9776,
+          0.9821
+        ],
+        "precision": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.995,
+          0.995,
+          0.9951,
+          0.9952,
+          0.9953,
+          0.9907,
+          0.9862,
+          0.9864,
+          0.9776,
+          0.969
+        ]
+      },
+      "n_images": 220,
+      "n_gt_boxes": 223
+    },
+    "pretrained_onnx": {
+      "map50": 0.9639,
+      "map50_95": 0.6411,
+      "precision": 0.9729,
+      "recall": 0.9641,
+      "f1": 0.9685,
+      "mean_iou": 0.8061,
+      "latency_ms": 48.26,
+      "pr_curve": {
+        "recall": [
+          0.0045,
+          0.0179,
+          0.0314,
+          0.0448,
+          0.0583,
+          0.0717,
+          0.0852,
+          0.0987,
+          0.1121,
+          0.1256,
+          0.139,
+          0.1525,
+          0.1659,
+          0.1794,
+          0.1928,
+          0.2063,
+          0.2197,
+          0.2332,
+          0.2466,
+          0.2601,
+          0.2735,
+          0.287,
+          0.3004,
+          0.3139,
+          0.3274,
+          0.3408,
+          0.3543,
+          0.3677,
+          0.3812,
+          0.3946,
+          0.4081,
+          0.4215,
+          0.435,
+          0.4484,
+          0.4619,
+          0.4753,
+          0.4888,
+          0.5022,
+          0.5157,
+          0.5291,
+          0.5426,
+          0.5561,
+          0.5695,
+          0.583,
+          0.5964,
+          0.6099,
+          0.6233,
+          0.6368,
+          0.6502,
+          0.6637,
+          0.6771,
+          0.6906,
+          0.704,
+          0.7175,
+          0.7309,
+          0.7444,
+          0.7578,
+          0.7713,
+          0.7848,
+          0.7982,
+          0.8117,
+          0.8251,
+          0.8386,
+          0.852,
+          0.8655,
+          0.8789,
+          0.8924,
+          0.9058,
+          0.9193,
+          0.9327,
+          0.9462,
+          0.9552,
+          0.9596,
+          0.9641
+        ],
+        "precision": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.9953,
+          0.9862,
+          0.9773
+        ]
+      },
+      "n_images": 220,
+      "n_gt_boxes": 223
+    }
+  },
+  "ocr": {
+    "classical_cv": {
+      "n_samples": 176,
+      "exact_match": 0.0852,
+      "exact_match_ci95": [
+        0.0455,
+        0.1307
+      ],
+      "cer": 0.5092,
+      "char_accuracy": 0.4908,
+      "cer_ci95": [
+        0.4588,
+        0.5621
+      ],
+      "indian_valid_rate": 0.108,
+      "rectify_ms": 2.48,
+      "ocr_ms": 1.53
+    },
+    "custom_yolo_crnn": {
+      "n_samples": 176,
+      "exact_match": 0.7557,
+      "exact_match_ci95": [
+        0.6989,
+        0.8182
+      ],
+      "cer": 0.0636,
+      "char_accuracy": 0.9364,
+      "cer_ci95": [
+        0.0396,
+        0.0875
+      ],
+      "indian_valid_rate": 0.9318,
+      "rectify_ms": 1.99,
+      "ocr_ms": 3.54,
+      "top_confusions": [
+        {
+          "gt": "7",
+          "pred": "2",
+          "count": 2
+        },
+        {
+          "gt": "2",
+          "pred": "8",
+          "count": 2
+        },
+        {
+          "gt": "5",
+          "pred": "6",
+          "count": 2
+        },
+        {
+          "gt": "F",
+          "pred": "P",
+          "count": 2
+        },
+        {
+          "gt": "M",
+          "pred": "H",
+          "count": 2
+        },
+        {
+          "gt": "F",
+          "pred": "E",
+          "count": 2
+        },
+        {
+          "gt": "0",
+          "pred": "8",
+          "count": 1
+        },
+        {
+          "gt": "3",
+          "pred": "5",
+          "count": 1
+        },
+        {
+          "gt": "X",
+          "pred": "N",
+          "count": 1
+        },
+        {
+          "gt": "N",
+          "pred": "M",
+          "count": 1
+        },
+        {
+          "gt": "1",
+          "pred": "4",
+          "count": 1
+        },
+        {
+          "gt": "1",
+          "pred": "0",
+          "count": 1
+        }
+      ]
+    },
+    "pretrained_onnx": {
+      "n_samples": 176,
+      "exact_match": 0.2784,
+      "exact_match_ci95": [
+        0.2102,
+        0.3466
+      ],
+      "cer": 0.2198,
+      "char_accuracy": 0.7802,
+      "cer_ci95": [
+        0.1864,
+        0.2553
+      ],
+      "indian_valid_rate": 0.3636,
+      "rectify_ms": 2.47,
+      "ocr_ms": 2.49
+    }
+  },
+  "ablation": {
+    "custom_yolo_crnn": {
+      "raw": {
+        "n_samples": 176,
+        "exact_match": 0.7614,
+        "exact_match_ci95": [
+          0.6989,
+          0.8239
+        ],
+        "cer": 0.0572,
+        "char_accuracy": 0.9428,
+        "cer_ci95": [
+          0.0359,
+          0.079
+        ],
+        "indian_valid_rate": 0.8807,
+        "rectify_ms": 0.0,
+        "ocr_ms": 2.41
+      },
+      "rectified_enhanced": {
+        "n_samples": 176,
+        "exact_match": 0.767,
+        "exact_match_ci95": [
+          0.7102,
+          0.8295
+        ],
+        "cer": 0.063,
+        "char_accuracy": 0.937,
+        "cer_ci95": [
+          0.0383,
+          0.0874
+        ],
+        "indian_valid_rate": 0.892,
+        "rectify_ms": 1.86,
+        "ocr_ms": 2.47
+      },
+      "full_pipeline": {
+        "n_samples": 176,
+        "exact_match": 0.7557,
+        "exact_match_ci95": [
+          0.6989,
+          0.8182
+        ],
+        "cer": 0.0636,
+        "char_accuracy": 0.9364,
+        "cer_ci95": [
+          0.0396,
+          0.0875
+        ],
+        "indian_valid_rate": 0.9318,
+        "rectify_ms": 1.99,
+        "ocr_ms": 3.54,
+        "top_confusions": [
+          {
+            "gt": "7",
+            "pred": "2",
+            "count": 2
+          },
+          {
+            "gt": "2",
+            "pred": "8",
+            "count": 2
+          },
+          {
+            "gt": "5",
+            "pred": "6",
+            "count": 2
+          },
+          {
+            "gt": "F",
+            "pred": "P",
+            "count": 2
+          },
+          {
+            "gt": "M",
+            "pred": "H",
+            "count": 2
+          },
+          {
+            "gt": "F",
+            "pred": "E",
+            "count": 2
+          },
+          {
+            "gt": "0",
+            "pred": "8",
+            "count": 1
+          },
+          {
+            "gt": "3",
+            "pred": "5",
+            "count": 1
+          },
+          {
+            "gt": "X",
+            "pred": "N",
+            "count": 1
+          },
+          {
+            "gt": "N",
+            "pred": "M",
+            "count": 1
+          },
+          {
+            "gt": "1",
+            "pred": "4",
+            "count": 1
+          },
+          {
+            "gt": "1",
+            "pred": "0",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "pretrained_onnx": {
+      "raw": {
+        "n_samples": 176,
+        "exact_match": 0.3409,
+        "exact_match_ci95": [
+          0.267,
+          0.4091
+        ],
+        "cer": 0.1636,
+        "char_accuracy": 0.8364,
+        "cer_ci95": [
+          0.1371,
+          0.1921
+        ],
+        "indian_valid_rate": 0.392,
+        "rectify_ms": 0.0,
+        "ocr_ms": 2.57
+      },
+      "rectified_enhanced": {
+        "n_samples": 176,
+        "exact_match": 0.267,
+        "exact_match_ci95": [
+          0.2044,
+          0.3352
+        ],
+        "cer": 0.2238,
+        "char_accuracy": 0.7762,
+        "cer_ci95": [
+          0.1903,
+          0.257
+        ],
+        "indian_valid_rate": 0.2955,
+        "rectify_ms": 2.41,
+        "ocr_ms": 2.42
+      },
+      "full_pipeline": {
+        "n_samples": 176,
+        "exact_match": 0.2784,
+        "exact_match_ci95": [
+          0.2102,
+          0.3466
+        ],
+        "cer": 0.2198,
+        "char_accuracy": 0.7802,
+        "cer_ci95": [
+          0.1864,
+          0.2553
+        ],
+        "indian_valid_rate": 0.3636,
+        "rectify_ms": 2.47,
+        "ocr_ms": 2.49
+      }
+    }
+  },
+  "unseen_indian_e2e": {
+    "classical_cv": {
+      "n_images": 20,
+      "n_gt_plates": 25,
+      "det_recall_50": 0.2,
+      "e2e_exact_match": 0.0,
+      "e2e_cer": 0.9434,
+      "avg_total_ms": 42.66
+    },
+    "custom_yolo_crnn": {
+      "n_images": 20,
+      "n_gt_plates": 25,
+      "det_recall_50": 0.64,
+      "e2e_exact_match": 0.32,
+      "e2e_cer": 0.4959,
+      "avg_total_ms": 55.17
+    },
+    "pretrained_onnx": {
+      "n_images": 20,
+      "n_gt_plates": 25,
+      "det_recall_50": 0.72,
+      "e2e_exact_match": 0.24,
+      "e2e_cer": 0.412,
+      "avg_total_ms": 142.88
+    }
+  },
+  "stress_suite": {
+    "normal": {
+      "raw_exact_match": 0.7083,
+      "raw_cer": 0.0697,
+      "enhanced_exact_match": 0.7417,
+      "enhanced_cer": 0.0704
+    },
+    "low_light": {
+      "raw_exact_match": 0.6333,
+      "raw_cer": 0.0998,
+      "enhanced_exact_match": 0.7167,
+      "enhanced_cer": 0.0948
+    },
+    "glare": {
+      "raw_exact_match": 0.3417,
+      "raw_cer": 0.254,
+      "enhanced_exact_match": 0.375,
+      "enhanced_cer": 0.2531
+    },
+    "tilt_15": {
+      "raw_exact_match": 0.3583,
+      "raw_cer": 0.2608,
+      "enhanced_exact_match": 0.2417,
+      "enhanced_cer": 0.3872
+    },
+    "tilt_30": {
+      "raw_exact_match": 0.0,
+      "raw_cer": 0.8237,
+      "enhanced_exact_match": 0.025,
+      "enhanced_cer": 0.7174
+    },
+    "motion_blur": {
+      "raw_exact_match": 0.3583,
+      "raw_cer": 0.282,
+      "enhanced_exact_match": 0.3583,
+      "enhanced_cer": 0.3101
+    }
+  },
+  "stress_tier": "custom_yolo_crnn",
+  "latency": {
+    "custom_yolo_crnn": {
+      "detect_ms": 13.5,
+      "rectify_ms": 1.99,
+      "ocr_ms": 3.54,
+      "total_ms": 19.03,
+      "fps": 52.5
+    },
+    "pretrained_onnx": {
+      "detect_ms": 48.26,
+      "rectify_ms": 2.47,
+      "ocr_ms": 2.49,
+      "total_ms": 53.22,
+      "fps": 18.8
+    },
+    "classical_cv": {
+      "detect_ms": 3.9,
+      "rectify_ms": 2.48,
+      "ocr_ms": 1.53,
+      "total_ms": 7.91,
+      "fps": 126.4
+    }
+  },
+  "models": [
+    {
+      "id": "custom_yolo_crnn",
+      "label": "Tier 2 \u00b7 Custom YOLOv11n + CRNN-CTC",
+      "description": "Fine-tuned YOLOv11n detector + custom PyTorch BiGRU-CTC OCR trained on Indian & global plates",
+      "available": true,
+      "detector_backend": "ultralytics_pt (cuda)",
+      "ocr_backend": "pytorch_crnn (cuda)"
+    },
+    {
+      "id": "pretrained_onnx",
+      "label": "Tier 3 \u00b7 Pretrained Fast-ALPR ONNX",
+      "description": "open-image-models YOLOv9t ONNX detector + fast-plate-ocr ONNX benchmark",
+      "available": true,
+      "detector_backend": "open_image_models (yolo-v9-t-640-license-plate-end2end)",
+      "ocr_backend": "fast_plate_ocr (cct-xs-v2-global-model)"
+    },
+    {
+      "id": "classical_cv",
+      "label": "Tier 1 \u00b7 Classical OpenCV Baseline",
+      "description": "Blackhat + Sobel morphology detector + contour-segmented LogisticRegression OCR",
+      "available": true,
+      "detector_backend": "opencv_morphology",
+      "ocr_backend": "sklearn_logreg"
+    }
+  ]
+}

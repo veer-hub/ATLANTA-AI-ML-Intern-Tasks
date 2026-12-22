@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "task2-number-plate-recognition"
+version = "1.0.0"
+description = "Automatic Number Plate Recognition (ANPR) system with 3-tier detection/OCR, Indian HSRP & BH-Series support, FastAPI ML service, CLI, and MERN console."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",
+    "websockets>=13.0",
+    "pydantic>=2.8",
+    "pyyaml>=6.0",
+    "numpy>=1.26",
+    "pillow>=10.4",
+    "opencv-python-headless>=4.10",
+    "onnxruntime>=1.18",
+    "fast-plate-ocr>=1.0",
+    "open-image-models>=0.4",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

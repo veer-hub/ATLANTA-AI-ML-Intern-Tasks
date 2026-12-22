@@ -1,0 +1,9 @@
+{
+  "val_metrics": {
+    "metrics/precision(B)": 0.98008,
+    "metrics/recall(B)": 0.96305,
+    "metrics/mAP50(B)": 0.97732,
+    "metrics/mAP50-95(B)": 0.68512,
+    "fitness": 0.68512
+  }
+}

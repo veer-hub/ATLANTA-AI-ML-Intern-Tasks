@@ -1,0 +1,40 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "web/client",
+      "framework": "vite",
+      "rewrites": [
+        { "source": "/(.*)", "destination": "/index.html" }
+      ]
+    },
+    "gateway": {
+      "root": "web/server",
+      "entrypoint": "src/index.js",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "ml",
+          "format": "url",
+          "env": "ML_API_URL"
+        }
+      ]
+    },
+    "ml": {
+      "root": ".",
+      "entrypoint": "ml_service.main:app",
+      "functions": {
+        "ml_service/main.py": {
+          "includeFiles": "{configs/**,checkpoints/*.onnx,checkpoints/classical_char_clf.joblib,reports/metrics.json,reports/figures/**,data/samples/**}",
+          "excludeFiles": "{data/raw/**,data/processed/**,data/manifests/**,runs/**,tests/**,web/**,scripts/**,checkpoints/*.pt,.venv/**}"
+        }
+      }
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "gateway" } },
+    { "source": "/ws/(.*)", "destination": { "service": "gateway" } },
+    { "source": "/ml/(.*)", "destination": { "service": "ml" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}
