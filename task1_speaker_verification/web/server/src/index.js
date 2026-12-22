@@ -12,7 +12,9 @@ const verifyRouter = require("./routes/verify");
 const { attachWebSocketProxy } = require("./wsProxy");
 
 const PORT = Number(process.env.PORT || 5000);
-const ML_API_URL = (process.env.ML_API_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
+function getMlApiUrl() {
+  return (process.env.ML_API_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
+}
 
 const app = express();
 app.use(cors());
@@ -32,7 +34,7 @@ app.use(async (_req, _res, next) => {
 app.get("/api/health", async (_req, res) => {
   let ml = { status: "offline", models: [] };
   try {
-    const resp = await fetch(`${ML_API_URL}/ml/health`);
+    const resp = await fetch(`${getMlApiUrl()}/ml/health`);
     if (resp.ok) {
       ml = await resp.json();
     }
@@ -68,7 +70,7 @@ async function start() {
   await connectDB();
   server.listen(PORT, () => {
     console.log(`[server] Express gateway listening on http://localhost:${PORT}`);
-    console.log(`[server] Storage mode: ${getStorageMode()} | ML API: ${ML_API_URL}`);
+    console.log(`[server] Storage mode: ${getStorageMode()} | ML API: ${getMlApiUrl()}`);
   });
 }
 

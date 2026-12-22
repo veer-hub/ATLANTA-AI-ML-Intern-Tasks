@@ -1,4 +1,4 @@
-"""Unified model registry loading all 3 tiers and their calibrated thresholds."""
+"""Unified model registry loading all 3 tiers (zero-PyTorch compatible via ONNX)."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from src.config import resolve_path
 from src.models.base import SpeakerVerifierModel
 from src.models.baseline import ClassicalMFCCVerifier
 from src.models.pretrained_onnx import PretrainedONNXVerifier
-from src.models.tdnn import CustomTDNNVerifier
+from src.models.tdnn_onnx import CustomTDNNONNXVerifier
 
 
 def load_thresholds(path: Path | None = None) -> dict[str, float]:
@@ -22,8 +22,17 @@ def load_thresholds(path: Path | None = None) -> dict[str, float]:
     return {}
 
 
+def _has_torch() -> bool:
+    try:
+        import torch  # noqa: F401
+
+        return True
+    except ImportError:
+        return False
+
+
 class ModelRegistry:
-    """Lazy-friendly registry for Tier 1, Tier 2 (default), and Tier 3 verifiers."""
+    """Registry for Tier 1, Tier 2 (default), and Tier 3 speaker verification models."""
 
     DEFAULT_MODEL_ID = "custom_tdnn"
 
@@ -33,17 +42,32 @@ class ModelRegistry:
         self.models: dict[str, SpeakerVerifierModel] = {}
         self.errors: dict[str, str] = {}
 
-    def load_all(self, include_pretrained: bool = True) -> None:
+    def load_all(
+        self,
+        include_pretrained: bool = True,
+        allow_pretrained_download: bool = False,
+    ) -> None:
         self.thresholds = load_thresholds()
         ckpt_dir = resolve_path("checkpoints")
 
-        # Tier 2: Custom trained MFCC-TDNN (primary model)
-        tdnn_path = ckpt_dir / "mfcc_tdnn.pt"
-        if tdnn_path.exists():
+        # Tier 2: Custom trained MFCC-TDNN (PyTorch when installed locally, ONNX on serverless)
+        tdnn_onnx_path = ckpt_dir / "mfcc_tdnn.onnx"
+        tdnn_pt_path = ckpt_dir / "mfcc_tdnn.pt"
+        if _has_torch() and tdnn_pt_path.exists():
             try:
+                from src.models.tdnn import CustomTDNNVerifier
+
                 self.models["custom_tdnn"] = CustomTDNNVerifier.load(
-                    tdnn_path,
+                    tdnn_pt_path,
                     device=self.device,
+                    threshold=self.thresholds.get("custom_tdnn"),
+                )
+            except Exception as exc:
+                self.errors["custom_tdnn"] = str(exc)
+        elif tdnn_onnx_path.exists():
+            try:
+                self.models["custom_tdnn"] = CustomTDNNONNXVerifier.load(
+                    tdnn_onnx_path,
                     threshold=self.thresholds.get("custom_tdnn"),
                 )
             except Exception as exc:
@@ -68,6 +92,13 @@ class ModelRegistry:
                 try:
                     self.models["pretrained_onnx"] = PretrainedONNXVerifier.load(
                         onnx_files[0],
+                        threshold=self.thresholds.get("pretrained_onnx"),
+                    )
+                except Exception as exc:
+                    self.errors["pretrained_onnx"] = str(exc)
+            elif allow_pretrained_download:
+                try:
+                    self.models["pretrained_onnx"] = PretrainedONNXVerifier.load(
                         threshold=self.thresholds.get("pretrained_onnx"),
                     )
                 except Exception as exc:

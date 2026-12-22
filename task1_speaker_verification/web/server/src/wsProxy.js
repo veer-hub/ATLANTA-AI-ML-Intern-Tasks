@@ -4,10 +4,12 @@ const { connectDB } = require("./db");
 const speakersRouter = require("./routes/speakers");
 const verifyRouter = require("./routes/verify");
 
-const ML_WS_URL = (process.env.ML_API_URL || "http://127.0.0.1:8000")
-  .replace(/\/+$/, "")
-  .replace(/^http:/, "ws:")
-  .replace(/^https:/, "wss:");
+function getMlWsUrl() {
+  return (process.env.ML_API_URL || "http://127.0.0.1:8000")
+    .replace(/\/+$/, "")
+    .replace(/^http:/, "ws:")
+    .replace(/^https:/, "wss:");
+}
 
 function attachWebSocketProxy(server) {
   const wss = new WebSocketServer({ noServer: true });
@@ -52,7 +54,7 @@ async function handleClientConnection(clientWs, speakerId, params) {
     return;
   }
 
-  const upstream = new WebSocket(`${ML_WS_URL}/ml/ws/verify`);
+  const upstream = new WebSocket(`${getMlWsUrl()}/ml/ws/verify`);
   const verdicts = [];
   let sessionSaved = false;
   let configuredThreshold = thresholdParam ? Number(thresholdParam) : 0.65;

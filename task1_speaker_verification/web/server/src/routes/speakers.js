@@ -9,7 +9,9 @@ const upload = multer({
   limits: { fileSize: 25 * 1024 * 1024 },
 });
 
-const ML_API_URL = (process.env.ML_API_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
+function getMlApiUrl() {
+  return (process.env.ML_API_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
+}
 
 function serializeSpeaker(doc) {
   if (!doc) return null;
@@ -52,7 +54,7 @@ async function getSpeakerWithEmbeddings(id) {
 
 router.get("/available", async (_req, res) => {
   try {
-    const resp = await fetch(`${ML_API_URL}/ml/dataset-speakers`);
+    const resp = await fetch(`${getMlApiUrl()}/ml/dataset-speakers`);
     if (!resp.ok) {
       return res.json({ datasetSpeakers: [] });
     }
@@ -107,12 +109,12 @@ router.post("/enroll", upload.single("audio"), async (req, res) => {
       });
       form.append("audio", blob, req.file.originalname || "enroll.wav");
 
-      mlResp = await fetch(`${ML_API_URL}/ml/enroll`, {
+      mlResp = await fetch(`${getMlApiUrl()}/ml/enroll`, {
         method: "POST",
         body: form,
       });
     } else {
-      mlResp = await fetch(`${ML_API_URL}/ml/enroll-dataset`, {
+      mlResp = await fetch(`${getMlApiUrl()}/ml/enroll-dataset`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ speaker_id: datasetSpeakerId }),

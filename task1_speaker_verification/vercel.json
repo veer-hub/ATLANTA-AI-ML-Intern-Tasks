@@ -25,7 +25,8 @@
       "entrypoint": "ml_service.main:app",
       "functions": {
         "ml_service/main.py": {
-          "excludeFiles": "{data/raw/**,data/cache/**,docs/**,tests/**,web/**,scripts/**,checkpoints/pretrained/**,.venv/**}"
+          "includeFiles": "{configs/**,checkpoints/mfcc_tdnn.onnx,checkpoints/classical_baseline.joblib,checkpoints/thresholds.json,reports/**,data/samples/**}",
+          "excludeFiles": "{data/raw/**,data/cache/**,docs/**,tests/**,web/**,scripts/**,checkpoints/pretrained/**,checkpoints/mfcc_tdnn.pt,.venv/**}"
         }
       }
     }

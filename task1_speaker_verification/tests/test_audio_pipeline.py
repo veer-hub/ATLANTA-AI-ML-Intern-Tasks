@@ -12,7 +12,9 @@ from src.audio.augment import SpecAugment, augment_waveform
 from src.audio.features import (
     MFCCExtractor,
     extract_kaldi_fbank,
+    extract_kaldi_fbank_pure,
     extract_mfcc_np,
+    extract_mfcc_np_pure,
     extract_utterance_stats,
 )
 from src.audio.preprocess import (
@@ -130,3 +132,17 @@ def test_augment_and_peaks() -> None:
     peaks = compute_waveform_peaks(sig, n_bars=60)
     assert len(peaks) == 60
     assert 0.0 <= min(peaks) <= max(peaks) <= 1.0
+
+
+def test_pure_numpy_extractors_match_torchaudio() -> None:
+    sig = _make_speech_like_signal(2.0)
+    f_torch = extract_mfcc_np(sig, sr=16000, use_vad=False, preprocess=False)
+    f_pure = extract_mfcc_np_pure(sig, sr=16000)
+    assert f_pure.shape == f_torch.shape
+    corr = float(np.corrcoef(f_torch.ravel(), f_pure.ravel())[0, 1])
+    assert corr > 0.999
+
+    kb_torch = extract_kaldi_fbank(sig, sr=16000, num_mel_bins=80)
+    kb_pure = extract_kaldi_fbank_pure(sig, sr=16000, num_mel_bins=80)
+    assert kb_pure.shape == kb_torch.shape
+    assert np.allclose(kb_pure.mean(axis=0), 0.0, atol=1e-4)

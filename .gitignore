@@ -14,9 +14,10 @@ task1_speaker_verification/data/cache/
 *.zip
 
 # Large external pretrained ONNX weights (auto-downloaded on first run)
-# Lightweight trained checkpoints (mfcc_tdnn.pt ~8.6 MB, classical_baseline.joblib) are intentionally tracked
+# Lightweight trained checkpoints (mfcc_tdnn.pt ~8.6 MB, mfcc_tdnn.onnx ~8.9 MB, classical_baseline.joblib) are intentionally tracked
 task1_speaker_verification/checkpoints/pretrained/
 task1_speaker_verification/checkpoints/*.onnx
+!task1_speaker_verification/checkpoints/mfcc_tdnn.onnx
 
 # Node / MERN
 node_modules/

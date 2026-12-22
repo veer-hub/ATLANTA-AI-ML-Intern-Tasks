@@ -51,13 +51,14 @@ async function connectDB() {
     connectPromise = (async () => {
       try {
         await mongoose.connect(MONGODB_URI, {
-          serverSelectionTimeoutMS: 3000,
+          serverSelectionTimeoutMS: 8000,
         });
         storageMode = "mongodb";
         console.log(`[db] Connected to MongoDB: ${MONGODB_URI}`);
       } catch (err) {
         storageMode = "json_fallback";
         ensureFallbackFile();
+        connectPromise = null; // allow retry on next request if transient cold error
         console.warn(
           `[db] MongoDB unreachable (${err.message}). Using local JSON fallback: ${FALLBACK_FILE}`
         );

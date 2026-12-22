@@ -9,7 +9,6 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 import numpy as np
-import torch
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -66,19 +65,27 @@ app.add_middleware(
 )
 
 figures_dir = resolve_path(CFG["paths"]["figures_dir"])
-figures_dir.mkdir(parents=True, exist_ok=True)
-app.mount("/ml/figures", StaticFiles(directory=str(figures_dir)), name="ml_figures")
+if figures_dir.exists():
+    app.mount("/ml/figures", StaticFiles(directory=str(figures_dir)), name="ml_figures")
 
 
 @app.get("/ml/health", response_model=HealthResponse)
 def health() -> HealthResponse:
     if not REGISTRY.models:
         REGISTRY.load_all(include_pretrained=True)
-    cuda_ok = torch.cuda.is_available()
+    cuda_ok = False
+    cuda_name: str | None = None
+    try:
+        import torch
+
+        cuda_ok = torch.cuda.is_available()
+        cuda_name = torch.cuda.get_device_name(0) if cuda_ok else None
+    except ImportError:
+        cuda_ok = False
     return HealthResponse(
         status="ok",
         device="cuda" if cuda_ok else "cpu",
-        cuda_name=torch.cuda.get_device_name(0) if cuda_ok else None,
+        cuda_name=cuda_name,
         sample_rate=int(CFG["audio"]["sample_rate"]),
         models=[ModelMeta(**m) for m in REGISTRY.list_metadata()],
     )

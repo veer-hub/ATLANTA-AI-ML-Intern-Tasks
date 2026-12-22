@@ -10,7 +10,9 @@ const upload = multer({
   limits: { fileSize: 25 * 1024 * 1024 },
 });
 
-const ML_API_URL = (process.env.ML_API_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
+function getMlApiUrl() {
+  return (process.env.ML_API_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
+}
 
 async function logSession(payload) {
   if (getStorageMode() === "mongodb") {
@@ -62,7 +64,7 @@ router.post("/verify/file", upload.single("audio"), async (req, res) => {
       form.append("threshold", String(thresholdRaw));
     }
 
-    const mlResp = await fetch(`${ML_API_URL}/ml/verify`, {
+    const mlResp = await fetch(`${getMlApiUrl()}/ml/verify`, {
       method: "POST",
       body: form,
     });
@@ -140,7 +142,7 @@ router.get("/sessions", async (_req, res) => {
 
 router.get("/benchmarks", async (_req, res) => {
   try {
-    const resp = await fetch(`${ML_API_URL}/ml/metrics`);
+    const resp = await fetch(`${getMlApiUrl()}/ml/metrics`);
     if (!resp.ok) {
       return res.status(resp.status).json({ error: "Benchmarks not available yet." });
     }
@@ -154,7 +156,7 @@ router.get("/benchmarks", async (_req, res) => {
 router.get("/figures/:name", async (req, res) => {
   try {
     const safeName = String(req.params.name).replace(/[^a-zA-Z0-9._-]/g, "");
-    const resp = await fetch(`${ML_API_URL}/ml/figures/${safeName}`);
+    const resp = await fetch(`${getMlApiUrl()}/ml/figures/${safeName}`);
     if (!resp.ok) {
       return res.status(resp.status).end();
     }

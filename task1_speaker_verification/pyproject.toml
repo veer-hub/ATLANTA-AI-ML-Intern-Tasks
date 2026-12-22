@@ -7,6 +7,19 @@ name = "task1-speaker-verification"
 version = "1.0.0"
 description = "Real-time open-set speaker verification system with 3-tier modeling, FastAPI ML service, CLI, and MERN audio console."
 requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",
+    "websockets>=13.0",
+    "pydantic>=2.8",
+    "pyyaml>=6.0",
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "soundfile>=0.12",
+    "scikit-learn>=1.5",
+    "onnxruntime>=1.18",
+]
 
 [tool.ruff]
 line-length = 100

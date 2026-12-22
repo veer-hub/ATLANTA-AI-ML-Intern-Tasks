@@ -1,16 +1,14 @@
-# Lean production serving dependencies for Vercel / cloud deployment (CPU PyTorch wheels)
+# Lean zero-PyTorch production serving dependencies (Vercel Linux x86_64 ~95 MB)
+# Uses ONNX Runtime + pure NumPy/SciPy MFCC & Kaldi Fbank feature extraction.
 # For local GPU training, CLI mic capture, evaluation plots, and tests use requirements-dev.txt
---extra-index-url https://download.pytorch.org/whl/cpu
-torch>=2.4
-torchaudio>=2.4
-onnxruntime>=1.18
-soundfile>=0.12
-scipy>=1.13
-numpy>=1.26
-scikit-learn>=1.5
 fastapi>=0.115
 uvicorn[standard]>=0.30
 python-multipart>=0.0.9
 websockets>=13.0
 pydantic>=2.8
 pyyaml>=6.0
+numpy>=1.26
+scipy>=1.13
+soundfile>=0.12
+scikit-learn>=1.5
+onnxruntime>=1.18

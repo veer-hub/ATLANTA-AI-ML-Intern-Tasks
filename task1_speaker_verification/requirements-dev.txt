@@ -1,7 +1,10 @@
-# Full local development, training, evaluation, CLI mic, and testing dependencies
+# Full local development, GPU training, ONNX export, evaluation, CLI mic, and testing dependencies
 # On CUDA GPU hosts install torch/torchaudio first:
 # pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu126
 -r requirements.txt
+torch>=2.4
+torchaudio>=2.4
+onnx>=1.16
 sounddevice>=0.4
 librosa>=0.10
 matplotlib>=3.9
