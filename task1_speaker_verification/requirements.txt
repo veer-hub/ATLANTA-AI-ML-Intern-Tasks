@@ -1,0 +1,24 @@
+# Install PyTorch CUDA wheel separately on GPU hosts:
+# pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu126
+torch>=2.4
+torchaudio>=2.4
+onnxruntime>=1.18
+librosa>=0.10
+soundfile>=0.12
+scipy>=1.13
+numpy>=1.26
+scikit-learn>=1.5
+sounddevice>=0.4
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+websockets>=13.0
+pydantic>=2.8
+matplotlib>=3.9
+seaborn>=0.13
+pandas>=2.2
+pyyaml>=6.0
+tqdm>=4.66
+pytest>=8.0
+httpx>=0.27
+ruff>=0.6

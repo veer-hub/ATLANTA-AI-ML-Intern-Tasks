@@ -1,0 +1,5 @@
+{
+  "classical_baseline": 0.325,
+  "custom_tdnn": 0.6841,
+  "pretrained_onnx": 0.7212
+}

@@ -1,0 +1,36 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Datasets & caches (reproducible via scripts/download_data.py)
+task1_speaker_verification/data/raw/
+task1_speaker_verification/data/cache/
+*.tar.gz
+*.zip
+
+# Large external pretrained ONNX weights (auto-downloaded on first run)
+# Lightweight trained checkpoints (mfcc_tdnn.pt ~8.6 MB, classical_baseline.joblib) are intentionally tracked
+task1_speaker_verification/checkpoints/pretrained/
+task1_speaker_verification/checkpoints/*.onnx
+
+# Node / MERN
+node_modules/
+task1_speaker_verification/web/client/dist/
+task1_speaker_verification/web/server/data/
+*.tsbuildinfo
+
+# Private prompt doc & temporary audio previews
+AI & ML Intern- Final Task.docx
+task1_speaker_verification/docs/voice_samples/
+
+# Environment & OS
+.env
+.env.local
+.DS_Store
+Thumbs.db
+*.log

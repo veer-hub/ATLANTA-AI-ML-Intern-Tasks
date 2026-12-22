@@ -1,0 +1,70 @@
+audio:
+  sample_rate: 16000
+  pre_emphasis: 0.97
+  target_dbfs: -25.0
+  n_fft: 512
+  win_length: 400
+  hop_length: 160
+  n_mels: 64
+  n_mfcc: 40
+  f_min: 20.0
+  f_max: 7600.0
+  kaldi_n_mels: 80
+
+vad:
+  frame_ms: 25
+  hop_ms: 10
+  energy_thresh_db: -40.0
+  adaptive_offset_db: 18.0
+  hangover_frames: 8
+  min_speech_ratio: 0.25
+
+enrollment:
+  min_voiced_sec: 2.0
+  recommended_voiced_sec: 5.0
+  clip_threshold: 0.995
+  max_clip_ratio: 0.02
+
+dataset:
+  raw_dir: data/raw
+  librispeech_dir: data/raw/LibriSpeech
+  manifest_dir: data/manifests
+  cache_dir: data/cache
+  seed: 42
+  train_speakers: 225
+  val_speakers: 26
+  max_clips_per_train_speaker: 45
+  val_trials: 1000
+  test_trials: 2000
+
+model:
+  tdnn_channels: 256
+  embed_dim: 128
+  attn_dim: 128
+  aam_margin: 0.2
+  aam_scale: 30.0
+  crop_sec: 3.0
+
+training:
+  epochs: 28
+  batch_size: 64
+  lr: 0.001
+  weight_decay: 0.0001
+  eval_every: 2
+  baseline_pairs: 8000
+  seed: 42
+
+realtime:
+  window_sec: 2.0
+  min_window_sec: 1.0
+  hop_sec: 0.5
+  ema_alpha: 0.45
+  hysteresis: 0.02
+  silence_rms_db: -45.0
+
+paths:
+  checkpoints_dir: checkpoints
+  thresholds_file: checkpoints/thresholds.json
+  reports_dir: reports
+  figures_dir: reports/figures
+  metrics_file: reports/metrics.json
