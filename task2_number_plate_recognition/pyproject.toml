@@ -20,6 +20,8 @@ dependencies = [
     "onnxruntime>=1.18",
     "fast-plate-ocr>=1.0",
     "open-image-models>=0.4",
+    "scikit-learn>=1.5",
+    "joblib>=1.4",
 ]
 
 [tool.ruff]
