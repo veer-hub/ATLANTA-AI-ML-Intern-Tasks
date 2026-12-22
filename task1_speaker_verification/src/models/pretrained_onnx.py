@@ -65,7 +65,7 @@ def ensure_pretrained_onnx(cache_dir: Path | None = None) -> Path:
             try:
                 print(f"[download] Trying pretrained ONNX: {url}")
                 req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-                with urllib.request.urlopen(req, timeout=60) as resp, target.open("wb") as out:
+                with urllib.request.urlopen(req, timeout=25) as resp, target.open("wb") as out:
                     while True:
                         chunk = resp.read(1024 * 256)
                         if not chunk:

@@ -42,7 +42,7 @@ REGISTRY = ModelRegistry()
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    REGISTRY.load_all(include_pretrained=True)
+    REGISTRY.load_all(include_pretrained=True, allow_pretrained_download=True)
     yield
 
 
@@ -71,8 +71,10 @@ if figures_dir.exists():
 
 @app.get("/ml/health", response_model=HealthResponse)
 def health() -> HealthResponse:
-    if not REGISTRY.models:
-        REGISTRY.load_all(include_pretrained=True)
+    if not REGISTRY.models or (
+        "pretrained_onnx" not in REGISTRY.models and not REGISTRY._pretrained_attempted
+    ):
+        REGISTRY.load_all(include_pretrained=True, allow_pretrained_download=True)
     cuda_ok = False
     cuda_name: str | None = None
     try:
@@ -117,7 +119,7 @@ async def enroll(audio: UploadFile = File(...)) -> EnrollResponse:
         raise HTTPException(status_code=422, detail=quality_dict)
 
     if not REGISTRY.models:
-        REGISTRY.load_all(include_pretrained=True)
+        REGISTRY.load_all(include_pretrained=True, allow_pretrained_download=True)
 
     embeddings: dict[str, list[float]] = {}
     for mid, model in REGISTRY.models.items():
@@ -365,7 +367,7 @@ def enroll_dataset_speaker(req: DatasetEnrollRequest) -> EnrollResponse:
         )
 
     if not REGISTRY.models:
-        REGISTRY.load_all(include_pretrained=True)
+        REGISTRY.load_all(include_pretrained=True, allow_pretrained_download=True)
 
     embeddings: dict[str, list[float]] = {}
     for mid, model in REGISTRY.models.items():

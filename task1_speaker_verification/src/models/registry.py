@@ -41,6 +41,7 @@ class ModelRegistry:
         self.thresholds = load_thresholds()
         self.models: dict[str, SpeakerVerifierModel] = {}
         self.errors: dict[str, str] = {}
+        self._pretrained_attempted = False
 
     def load_all(
         self,
@@ -96,7 +97,8 @@ class ModelRegistry:
                     )
                 except Exception as exc:
                     self.errors["pretrained_onnx"] = str(exc)
-            elif allow_pretrained_download:
+            elif allow_pretrained_download and not self._pretrained_attempted:
+                self._pretrained_attempted = True
                 try:
                     self.models["pretrained_onnx"] = PretrainedONNXVerifier.load(
                         threshold=self.thresholds.get("pretrained_onnx"),
