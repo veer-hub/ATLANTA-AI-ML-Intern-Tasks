@@ -1,4 +1,5 @@
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const crypto = require("crypto");
 const mongoose = require("mongoose");
@@ -6,10 +7,13 @@ const mongoose = require("mongoose");
 const MONGODB_URI =
   process.env.MONGODB_URI || "mongodb://localhost:27017/atlanta_speaker_verify";
 
-const FALLBACK_DIR = path.join(__dirname, "..", "data");
+const FALLBACK_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), "atlanta_speaker_verify")
+  : path.join(__dirname, "..", "data");
 const FALLBACK_FILE = path.join(FALLBACK_DIR, "fallback_store.json");
 
 let storageMode = "mongodb";
+let connectPromise = null;
 
 function ensureFallbackFile() {
   if (!fs.existsSync(FALLBACK_DIR)) {
@@ -39,20 +43,29 @@ function genId() {
 }
 
 async function connectDB() {
-  try {
-    await mongoose.connect(MONGODB_URI, {
-      serverSelectionTimeoutMS: 3000,
-    });
+  if (mongoose.connection.readyState === 1) {
     storageMode = "mongodb";
-    console.log(`[db] Connected to MongoDB: ${MONGODB_URI}`);
-  } catch (err) {
-    storageMode = "json_fallback";
-    ensureFallbackFile();
-    console.warn(
-      `[db] MongoDB unreachable (${err.message}). Using local JSON fallback: ${FALLBACK_FILE}`
-    );
+    return storageMode;
   }
-  return storageMode;
+  if (!connectPromise) {
+    connectPromise = (async () => {
+      try {
+        await mongoose.connect(MONGODB_URI, {
+          serverSelectionTimeoutMS: 3000,
+        });
+        storageMode = "mongodb";
+        console.log(`[db] Connected to MongoDB: ${MONGODB_URI}`);
+      } catch (err) {
+        storageMode = "json_fallback";
+        ensureFallbackFile();
+        console.warn(
+          `[db] MongoDB unreachable (${err.message}). Using local JSON fallback: ${FALLBACK_FILE}`
+        );
+      }
+      return storageMode;
+    })();
+  }
+  return connectPromise;
 }
 
 function getStorageMode() {

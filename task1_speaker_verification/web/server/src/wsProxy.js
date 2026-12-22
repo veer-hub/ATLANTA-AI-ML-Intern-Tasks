@@ -1,9 +1,11 @@
 const { WebSocketServer, WebSocket } = require("ws");
 const { URL } = require("url");
+const { connectDB } = require("./db");
 const speakersRouter = require("./routes/speakers");
 const verifyRouter = require("./routes/verify");
 
 const ML_WS_URL = (process.env.ML_API_URL || "http://127.0.0.1:8000")
+  .replace(/\/+$/, "")
   .replace(/^http:/, "ws:")
   .replace(/^https:/, "wss:");
 
@@ -24,6 +26,7 @@ function attachWebSocketProxy(server) {
 }
 
 async function handleClientConnection(clientWs, speakerId, params) {
+  await connectDB();
   const modelTier = params.get("model") || "custom_tdnn";
   const thresholdParam = params.get("threshold");
   const mode = params.get("mode") || "live_mic";

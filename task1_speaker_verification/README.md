@@ -118,7 +118,8 @@ task1_speaker_verification/
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu126
-.\.venv\Scripts\pip.exe install -r requirements.txt
+# Install local dev/training/CLI deps (use requirements.txt for lean CPU serving)
+.\.venv\Scripts\pip.exe install -r requirements-dev.txt
 
 # Download LibriSpeech & generate speaker-disjoint manifests (or add --prepare-only)
 .\.venv\Scripts\python.exe scripts\download_data.py
@@ -172,7 +173,27 @@ cd web\server; npm install; cd ..\client; npm install; cd ..\..
 
 ### 6. Automated Tests & Linting
 ```powershell
-.\.venv\Scripts\pytest.exe tests\ -v     # 12/12 passing
+.\.venv\Scripts\pytest.exe tests\ -v     # 13/13 passing
 .\.venv\Scripts\ruff.exe check src ml_service scripts tests
 cd web\client; npm run build             # TypeScript + Vite production build
+```
+
+### 7. Deploying to Vercel (Vercel Services — Beta)
+[`vercel.json`](./vercel.json) configures all three services in **one Vercel project** using **Vercel Services** *(Beta on all plans)* with private service bindings (`ML_API_URL` injected automatically into the Express gateway):
+- **`frontend`** (`web/client`, Vite React SPA)
+- **`gateway`** (`web/server`, Express + MongoDB + WebSocket proxy)
+- **`ml`** (`.`, FastAPI `ml_service.main:app`, lean CPU `requirements.txt` + pre-trained `checkpoints/mfcc_tdnn.pt` + 4 bundled sample clips in `data/samples/`)
+
+**Environment Variables (Optional):**
+- `MONGODB_URI`: MongoDB Atlas connection string for durable cloud persistence *(if omitted, falls back cleanly to `/tmp` ephemeral JSON storage)*.
+- `VERCEL_SUPPORT_LARGE_FUNCTIONS=1`: Optional flag enabling up to `5 GB` Python bundle limit if needed.
+
+**Deploy via Dashboard (recommended):** Import the GitHub repo in Vercel, set **Root Directory** to `task1_speaker_verification`, add `MONGODB_URI` (optional), and click **Deploy**.
+
+**Deploy via CLI:**
+```powershell
+npm i -g vercel
+vercel login
+cd E:\Projects\ATLANTASYS\task1_speaker_verification
+vercel --prod
 ```

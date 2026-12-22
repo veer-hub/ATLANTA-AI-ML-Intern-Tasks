@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import tempfile
 import urllib.request
 from pathlib import Path
 
@@ -35,19 +37,30 @@ PRETRAINED_CANDIDATES: list[tuple[str, list[str]]] = [
 
 def ensure_pretrained_onnx(cache_dir: Path | None = None) -> Path:
     """Return path to cached pretrained WeSpeaker ONNX file, downloading if missing."""
-    if cache_dir is None:
-        cache_dir = resolve_path("checkpoints/pretrained")
-    cache_dir.mkdir(parents=True, exist_ok=True)
+    primary_dir = cache_dir if cache_dir is not None else resolve_path("checkpoints/pretrained")
+    tmp_dir = Path(tempfile.gettempdir()) / "atlanta_pretrained"
 
-    # Check if already downloaded
-    for fname, _ in PRETRAINED_CANDIDATES:
-        candidate = cache_dir / fname
-        if candidate.exists() and candidate.stat().st_size > 1_000_000:
-            return candidate
+    # Check read-only packaged dir and writable /tmp fallback
+    for check_dir in (primary_dir, tmp_dir):
+        if check_dir.exists():
+            for fname, _ in PRETRAINED_CANDIDATES:
+                candidate = check_dir / fname
+                if candidate.exists() and candidate.stat().st_size > 1_000_000:
+                    return candidate
+
+    write_dir = tmp_dir if os.environ.get("VERCEL") else primary_dir
+    try:
+        write_dir.mkdir(parents=True, exist_ok=True)
+        probe = write_dir / ".write_test"
+        probe.write_text("", encoding="utf-8")
+        probe.unlink(missing_ok=True)
+    except OSError:
+        write_dir = tmp_dir
+        write_dir.mkdir(parents=True, exist_ok=True)
 
     errors: list[str] = []
     for fname, urls in PRETRAINED_CANDIDATES:
-        target = cache_dir / fname
+        target = write_dir / fname
         for url in urls:
             try:
                 print(f"[download] Trying pretrained ONNX: {url}")

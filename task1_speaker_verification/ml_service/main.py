@@ -283,7 +283,10 @@ class DatasetEnrollRequest(BaseModel):
 
 
 def _dataset_test_dir() -> Path:
-    return resolve_path(CFG["dataset"]["librispeech_dir"]) / "test-clean"
+    raw_test = resolve_path(CFG["dataset"]["librispeech_dir"]) / "test-clean"
+    if raw_test.exists() and any(raw_test.iterdir()):
+        return raw_test
+    return resolve_path("data/samples")
 
 
 @app.get("/ml/dataset-speakers")
